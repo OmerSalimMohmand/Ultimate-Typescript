@@ -70,7 +70,7 @@ let account = new Account(1, "Omer", 0);
 account.balance = 1000;
 console.log(account.balance);
 
-// Index Signature:
+//   Signature:
 // Using index signatures, we can create properties dynamically just like JS but we also get type checking, type safety.
 
 class SeatAssignment {
@@ -109,7 +109,9 @@ ride2.start();
 console.log(Ride.activeRides);
 
 // Inheritance:
-// Inheritance is a fundamental concept in object-oriented programming that allows a class to inherit properties and methods from another class. In TypeScript, we can use the `extends` keyword to create a subclass that inherits from a superclass. This enables code reuse and establishes a hierarchical relationship between classes.
+// Inheritance is a fundamental concept in object-oriented programming that allows a class to inherit properties and methods from another class.
+// In TypeScript, we can use the `extends` keyword to create a subclass that inherits from a superclass.
+// This enables code reuse and establishes a hierarchical relationship between classes.
 
 class Person {
   constructor(
@@ -176,10 +178,11 @@ function printFullNames(people: Person[]) {
   }
 }
 
-// Override keyword helps us achieve polymorphism by allowing us to override methods in subclasses. It ensures that the method we are overriding exists in the superclass and helps prevent accidental method name mismatches.
+// Override keyword helps us achieve polymorphism by allowing us to override methods in subclasses.
+// It ensures that the method we are overriding exists in the superclass and helps prevent accidental method name mismatches.
 
 // Real-World Backend Polymorphism Example: Payment Processing System
-abstract class Payment{
+abstract class Payment {
   abstract processPayment(): void;
   protected logPaymentDetails() {
     console.log("Logging payment details...");
@@ -190,7 +193,12 @@ class PayPalPayment extends Payment {
   override processPayment() {
     console.log("Processing PayPal payment.");
     this.logPaymentDetails(); // We can call the protected method from the superclass.
+    // super.logPaymentDetails();
   }
+
+  //   protected override logPaymentDetails(): void {
+  //   console.log("Logging Paypal payment details");
+  // }
 }
 
 class CreditCardPayment extends Payment {
@@ -208,7 +216,7 @@ class StripePayment extends Payment {
 // Now our checkout service becomes very clean.
 // It becomes more flexible and can handle different payment methods without changing its implementation.
 function checkout(payment: Payment) {
-  payment.processPayment();
+  payment.processPayment(); // The fact that why superclass var can refer to subclass obj shines here.
 }
 
 checkout(new PayPalPayment());
@@ -217,7 +225,8 @@ checkout(new StripePayment());
 
 // Abstract Classes and Methods:
 
-abstract class Shape { // abstract class cannot be instantiated directly, meaning you cannot create a shape unless we know what kind of shape it is. Shape class is only meant to be a base class for other shapes.
+abstract class Shape {
+  // abstract class cannot be instantiated directly, meaning you cannot create a shape unless we know what kind of shape it is. Shape class is only meant to be a base class for other shapes.
   constructor(public color: string) {}
   abstract render(): void; // rendering a shape really depends on the type of shape, so we leave this method abstract
 }
@@ -232,19 +241,18 @@ class Circle extends Shape {
 
   render(): void {
     console.log(`Rendering a ${this.color} circle with radius ${this.radius}`);
-    }
-    
-    getRadius(): number {
-        return this.radius;
-    }
+  }
+
+  getRadius(): number {
+    return this.radius;
+  }
 }
 
-let shape: Shape = new Circle('red', 5); // we can create a Circle object and assign it to a variable of type Shape
+let shape: Shape = new Circle("red", 5); // we can create a Circle object and assign it to a variable of type Shape
 shape.render(); // Rendering a red circle with radius 5
 // shape.getRadius(); // Error: Property 'getRadius' does not exist on type 'Shape'.
-(shape as Circle).getRadius(); // Casting the shape variable to Circle type to access the getRadius method.
+(shape as Circle).getRadius(); // Asserting the shape variable to Circle type to access the getRadius method.
 (<Circle>shape).getRadius(); // Using type assertion to access the getRadius method.
-
 
 // Interfaces:
 // Interfaces are used to define the structure of an object.
@@ -287,9 +295,7 @@ interface I3DShape extends IShape {
 }
 
 class Cube implements I3DShape {
-  constructor(public color: string) {
-    this.color = color;
-  }
+  constructor(public color: string) {}
 
   volume(): number {
     throw new Error("Method not implemented.");

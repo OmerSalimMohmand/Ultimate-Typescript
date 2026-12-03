@@ -19,6 +19,7 @@ function wrapInArray<T>(value: T) {
 }
 
 let numbers = wrapInArray(1);
+
 //OR
 class ArrayUtils {
   static wrapInArray<T>(value: T) {
@@ -28,30 +29,44 @@ class ArrayUtils {
 
 let numbers = ArrayUtils.wrapInArray(1);
 
-// Generic Interfaces:
+// A more flexible version just for fun
+// function wrapInArray<T>(...value: T[]) {
+//   return [...value];
+// }
+// let numbers = wrapInArray(5, 5, 7);
 
+
+// Generic Interfaces:
 // Suppose we have a website with two end points: one for fetching user data and another for fetching product data.
-// http://example.com/api/user
-// http://example.com/api/product
-// We can create a generic interface to represent the result of these fetch operations.
+
+interface User {
+  username: string;
+}
+
+interface Product {
+  title: string;
+}
 
 interface Result<T> {
   data: T | null;
   error: string | null;
 }
 
-// function fetch<T>(): Result<T> { // We use fetch<T> because this function returns a generic result of type T.
-//   return { data: null, error: null };
-// }
-
-// A more understandable version:
-
 function fetch<T>(url: string): Result<T> {
   const response: T | null = null; // Simulating a fetch operation
   return { data: response, error: null };
 }
 
-// To see how it really works for further understanding, see the following version:
+const userURL = "http://example.com/api/user";
+const productURL = "http://example.com/api/product";
+
+let user = fetch<User>(userURL);
+user.data?.username;
+
+let product = fetch<Product>(productURL);
+product.data?.title;
+
+// To see how it works in the real life, see the following version:
 
 // async function fetch<T>(url: string): Promise<Result<T>> {
 //   try {
@@ -63,31 +78,24 @@ function fetch<T>(url: string): Result<T> {
 //   }
 // }
 
+
+// ApiResponse example:
+
 interface User {
-  username: string;
+  id: number;
+  name: string;
 }
 
 interface Product {
+  id: number;
   title: string;
+  price: number;
 }
-
-let user = fetch<User>("http://example.com/api/user");
-user.data?.username;
-
-let product = fetch<Product>("http://example.com/api/product");
-product.data?.title;
-
-// ApiResponse example:
 
 interface ApiResponse<T> {
   success: boolean;
   message: string;
   data: T;
-}
-
-interface User {
-  id: number;
-  name: string;
 }
 
 const userResponse: ApiResponse<User> = {
@@ -98,12 +106,6 @@ const userResponse: ApiResponse<User> = {
     name: "Omer",
   },
 };
-
-interface Product {
-  id: number;
-  title: string;
-  price: number;
-}
 
 const productResponse: ApiResponse<Product> = {
   success: true,
@@ -139,13 +141,16 @@ function echo<T extends number | string>(value: T): T {
   return value;
 }
 
-function log<T extends { name: "Omer" }>(value: T) {
+function log<T extends { name: "Omer" }>(value: T) { // T extends {name: string} to accept any name string
   console.log(value);
 }
 
 echo("abc");
 echo(123);
 log({ name: "Omer" });
+log({ name: "Omer", age: 34 });
+
+
 
 interface Person {
   name: string;
@@ -161,7 +166,7 @@ function echo<T extends Person>(value: T): T {
 
 echo({ name: "Omer" });
 echo({ name: "Omer", salary: 1000 }); // valid as it has the shape of Employee interface which has been derived from the Person interface.
-echo({ name: "Omer", salary: 1000, age: 123 }); // Even though this object has an extra property 'age', it is still valid because TypeScript uses structural typing. The object still satisfies the shape of the Person interface, so it can be passed to the echo function.
+echo({ name: "Omer", salary: 1000, age: 123 }); // Still valid because TypeScript uses structural typing. The object still satisfies the shape of the Person interface, so it can be passed to the echo function.
 
 // Similarly with classes:
 
@@ -197,12 +202,6 @@ echo({ name: "Omer", salary: 1000, age: 123 });
 //Example 1: In this example we inherit the specialized UserRepository which fixes the generic type T to User.
 // This allows us to create a repository specifically for User objects, while still leveraging the generic functionality provided by the base Repository class.
 
-class Repository<T>{
-    save(item: T): void {
-        console.log('Saving item:', item);
-    }
-}
-
 interface User{
     id: number;
     name: string;
@@ -213,10 +212,16 @@ interface Product{
     title: string;
 }
 
+class Repository<T>{
+    save(item: T): void {
+        console.log('Saving item:', item);
+    }
+}
+
 class UserRepository extends Repository<User>{
     findById(id: number): User | null {
         // Simulate finding a user by ID
-        return { id, name: 'John Doe' };
+        return { id, name: 'Alice' };
     }
 }
 
@@ -310,7 +315,7 @@ class Repository<T extends Entity> {
   }
 
   find(property: keyof T, value: unknown): T | undefined { // Remember that keyof T is a TypeScript-only construct that lives only at compile-time and erased at runtime. So we cannot use it to access or log the property of an object at runtime.
-    return this.objects.find(obj => obj[property] === value);
+    return this.objects.find(obj => obj[property] === value); // obj.property gives error because obj."name" is syntactically incorrect, whereas obj["name"] is correct
   }
 }
 
@@ -319,6 +324,9 @@ productRepository.save({ id: 1, name: "Laptop", price: 999.99 });
 productRepository.find("name", "Laptop");
 productRepository.find("price", 999.99);
 productRepository.find("title", 1); // Error: title is not a key of Product
+
+// const foundUser = productRepository.find("name", "Laptop");
+// console.log(foundUser?.["name"]);
 
 //Type Mapping:
 
@@ -406,6 +414,7 @@ let user: User = {
   email: "omer@gmail.com",
   password: "123",
 };
+// const user: ReturnType<typeof getUser> = ...
 
 type Role = "admin" | "user" | "guest";
 type LoggedInRole = Exclude<Role, "guest">;
@@ -413,13 +422,19 @@ let userRole: LoggedInRole = "admin";
 
 // Record<K, T>
 // Creates an object whose keys all have the same value type.
-type Score = Record<string, number>;
-//Equivalent to index signature: { [key: string]: number; }
+type Score = Record<string, number>; //Equivalent to index signature: { [key: string]: number; }
 
 let scores: Score = {
   math: 94,
   Physics: 85
 }
+
+// type Score = Record<keyof Product, string>;
+// const score: Score = {
+//   id: "1", // Writing like JSON object format "id": "1" also works.
+//   title: "Book",
+//   price: "100",
+// };
 
 // TS typeof Operator:
 
@@ -444,3 +459,5 @@ const newUser: User = {
   name: "Sam",
   roles: ["user"]
 };
+
+// let newUser: typeof defaultUser = {...

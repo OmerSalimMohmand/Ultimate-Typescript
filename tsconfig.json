@@ -12,6 +12,10 @@
     "lib": ["esnext", "dom"],
     "types": ["node"],
 
+    // JavaScript Support
+    "allowJs": true, // Set to true if you want to work with JavaScript files in your project. Default is false.
+    "checkJs": true, // Set to true if you want to check JavaScript files
+
     // Other Outputs
     "sourceMap": true,
     "declaration": true,

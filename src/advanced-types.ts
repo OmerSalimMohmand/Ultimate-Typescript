@@ -119,7 +119,7 @@ let ride = {
 // It tells the TypeScript compiler to treat a variable as a specific type, allowing access to properties and methods of that type.
 let phone = document.getElementById("phone") as HTMLInputElement;
 let phone = <HTMLInputElement> document.getElementById("phone"); // Type Assertion using angle-bracket syntax
-phone.value // can't access 'value' because until we assert the type of 'phone' as HTMLInputElement.
+phone.value // can't access 'value' until we assert the type of 'phone' as HTMLInputElement.
 
 // unknown type:
 
@@ -137,6 +137,8 @@ function render(document: unknown) {
     } else if (document instanceof HTMLDocument) {
         console.log(document.title);
     }
+
+    // console.log((<HTMLDocument> document).title);
 }
 
 // never Type:

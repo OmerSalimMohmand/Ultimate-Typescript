@@ -30,10 +30,10 @@ class UserRepository{
     }
 }
 
-const userRepository = new UserRepository();
-userRepository.save({ id: 1, name: "Omer Salim" });
-userRepository.save({ id: 2, name: "Lima" });
-console.log(userRepository.users)
+// const userRepository = new UserRepository();
+// userRepository.save({ id: 1, name: "Omer Salim" });
+// userRepository.save({ id: 2, name: "Najeeb" });
+// console.log(userRepository.users)
 
 class ProductRepository {
     private static _products: Product[] = [];
@@ -47,10 +47,10 @@ class ProductRepository {
     }
 }
 
-ProductRepository.save({ id: 1, title: "laptop", price: 100})
-ProductRepository.save({ id: 2, title: "mobile", price: 50 })
+// ProductRepository.save({ id: 1, title: "laptop", price: 100})
+// ProductRepository.save({ id: 2, title: "mobile", price: 50 })
 
-console.log(ProductRepository.products);
+// console.log(ProductRepository.products);
 
 class Repository<T> {
   protected _objects: T[] = [];
@@ -84,8 +84,8 @@ console.log(userRepository.find("name", "Musawer"));
 
 const productRepository = new SearchableRepository<Product>();
 productRepository.save({ id: 1, title: "laptop", price: 500 });
-// console.log(productRepository.objects);
-// console.log(productRepository.findById(1));
+console.log(productRepository.objects);
+console.log(productRepository.findById(1));
 
 class CustomerRepository extends Repository<Customer> {
   getByLocation(location: string): Customer | undefined {
@@ -105,7 +105,7 @@ console.log(typeOf(123));
 console.log(typeOf("Omer"));
 console.log(typeOf(true));
 
-OR
+// OR
 
 class TypeUtils {
   static typeOf<T>(value: T): string {
@@ -129,25 +129,23 @@ class KeyValue<K extends string, V> {
 const pair = new KeyValue("id", 1);
 console.log(pair.get());
 
-interface Response<T> {
+interface HTTPResponse<T> {
   success: boolean;
   message: string;
   data: T;
 }
 
-const userResponse: Response<User> = {
+const userResponse: HTTPResponse<User> = {
   success: true,
   message: "User response",
   data: { id: 1, name: "Omer" },
 };
 
-const productResponse: Response<Product> = {
+const productResponse: HTTPResponse<Product> = {
   success: true,
   message: "Product response",
   data: { id: 1, title: "laptop", price: 100 },
 };
-
-//
 
 interface Result<T> {
   success: boolean;
@@ -155,7 +153,7 @@ interface Result<T> {
   data: T
 }
 
-function fetch(url: string) {
+function fetchResult(url: string) {
   const result: Result<User> | null = null;
   return result;
 }

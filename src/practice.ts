@@ -19,15 +19,15 @@ interface Customer {
   location: string;
 }
 
-class UserRepository{
-    private _users: User[] = [];
-    save(user: User) {
-        this.users.push(user);
-    }
+class UserRepository {
+  private _users: User[] = [];
+  save(user: User) {
+    this.users.push(user);
+  }
 
-    get users() {
-        return this._users;
-    }
+  get users() {
+    return this._users;
+  }
 }
 
 // const userRepository = new UserRepository();
@@ -36,15 +36,15 @@ class UserRepository{
 // console.log(userRepository.users)
 
 class ProductRepository {
-    private static _products: Product[] = [];
+  private static _products: Product[] = [];
 
-    static save(product: Product) {
-        this._products.push(product)
-    }
+  static save(product: Product) {
+    this._products.push(product);
+  }
 
-    static get products() {
-        return this._products;
-    }
+  static get products() {
+    return this._products;
+  }
 }
 
 // ProductRepository.save({ id: 1, title: "laptop", price: 100})
@@ -76,7 +76,7 @@ class SearchableRepository<T extends Entity> extends Repository<T> {
 const userRepository = new SearchableRepository<User>();
 userRepository.save({ id: 1, name: "Omer" });
 userRepository.save({ id: 2, name: "Salim" });
-userRepository.save({ id: 3, name: "Lima" });
+userRepository.save({ id: 3, name: "Najeeb" });
 userRepository.save({ id: 4, name: "Musawer" });
 console.log(userRepository.objects);
 console.log(userRepository.findById(1));
@@ -94,7 +94,7 @@ class CustomerRepository extends Repository<Customer> {
 }
 
 const customerRepository = new CustomerRepository();
-customerRepository.save({ id: 1, fullName: "Omer Mohmand", location: "Kabul"});
+customerRepository.save({ id: 1, fullName: "Omer Mohmand", location: "Kabul" });
 console.log(customerRepository.getByLocation("Kabul"));
 
 function typeOf<T>(value: T): string {
@@ -150,7 +150,7 @@ const productResponse: HTTPResponse<Product> = {
 interface Result<T> {
   success: boolean;
   message: string;
-  data: T
+  data: T;
 }
 
 function fetchResult(url: string) {
@@ -161,11 +161,11 @@ function fetchResult(url: string) {
 type Client = {
   id: number;
   name: string;
-}
+};
 
 type ClientReadOnly = {
-  readonly [K in keyof Client]: Client[K]
-}
+  readonly [K in keyof Client]: Client[K];
+};
 
 const client: ClientReadOnly = {
   id: 1,
@@ -177,4 +177,3 @@ console.log(client);
 function typeOF(value: keyof Client) {
   console.log(value);
 }
-

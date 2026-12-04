@@ -169,7 +169,7 @@
 // interface searchableUser extends User {
 //   find(property: keyof User, value: string): User;
 // }
-
+// ________________________
 function Sauce(sauce: string) {
   return (constructor: Function) => {
     constructor.prototype.sauce = sauce;
